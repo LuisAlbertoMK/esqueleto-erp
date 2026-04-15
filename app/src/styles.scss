@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
+@import 'primeicons/primeicons.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Manrope', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background-color: var(--p-surface-50);
+  color: var(--p-surface-900);
+}
+
+body {
+  background: var(--p-surface-50);
+  color: var(--p-surface-900);
+}
+
+.app-dark {
+  background-color: #0f172a;
+  color: var(--p-surface-0);
+}
+
+.app-dark body {
+  background: #0f172a;
+  color: var(--p-surface-0);
+}
+
+// Ajustes ligeros de PrimeNG en modo oscuro
+.app-dark {
+  ::ng-deep .p-datatable-header,
+  ::ng-deep .p-datatable-thead > tr > th {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--p-surface-0);
+  }
+
+  ::ng-deep .p-datatable-tbody > tr {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  ::ng-deep .p-card,
+  ::ng-deep .p-panel,
+  .bg-surface-0 {
+    background: #0f172a;
+    border-color: rgba(255, 255, 255, 0.06);
+  }
+}
+
+/* Sidebar / layout styles (Sakai-like) */
+
+.layout-wrapper {
+  min-height: 100vh;
+  background: var(--p-surface-50);
+  color: var(--p-surface-900);
+}
+
+.layout-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 265px;
+  height: 100vh;
+  background: #0c0f13;
+  color: #e6e8ec;
+  padding: 1.2rem 1rem 1.8rem;
+  box-shadow: none;
+  overflow-y: auto;
+  z-index: 1000;
+  border-right: 1px solid rgba(255, 255, 255, 0.04);
+  scrollbar-width: thin;
+}
+
+.layout-sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem 1.1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  margin-bottom: 0.9rem;
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.08), rgba(22, 163, 74, 0.04));
+  border-radius: 12px;
+  margin: 0 0.25rem 0.9rem 0.25rem;
+  box-shadow: 0 4px 16px rgba(34, 197, 94, 0.06);
+}
+
+.layout-sidebar-header .logo {
+  width: 2.25rem;
+  height: 2.25rem;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border-radius: 0.625rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0c0f13;
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: 0 2px 8px rgba(34, 197, 94, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.layout-sidebar-header .logo:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
+}
+
+.layout-sidebar-header .title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.94);
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.layout-main-container {
+  margin-left: 265px;
+  padding: 1.6rem;
+  transition: margin-left 0.2s ease;
+}
+
+.layout-menu {
+  list-style: none;
+  padding: 0.3rem 0.3rem 0.4rem;
+  margin: 0;
+  background: rgba(15, 19, 24, 0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.layout-menu > li {
+  margin: 0.05rem 0;
+}
+
+.layout-menuitem-root-text {
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0.7rem 0 0.35rem;
+  padding: 0 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 0.25rem;
+}
+
+.layout-menuitem > a,
+.layout-menuitem > .p-ripple-target {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 0.875rem;
+  color: rgba(230, 232, 236, 0.78);
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-left: 3px solid transparent;
+  font-size: 0.95rem;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, border-left-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.layout-menuitem > a:hover,
+.layout-menuitem > a:focus-visible {
+  background: rgba(34, 197, 94, 0.08);
+  border-color: rgba(34, 197, 94, 0.32);
+  border-left-color: rgba(34, 197, 94, 0.5);
+  color: rgba(255, 255, 255, 0.94);
+  outline: none;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(34, 197, 94, 0.1);
+}
+
+.layout-menuitem > a:hover .layout-menuitem-icon,
+.layout-menuitem > a:focus-visible .layout-menuitem-icon {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.layout-menuitem.active-menuitem > a {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.12), rgba(22, 163, 74, 0.08));
+  border-color: rgba(34, 197, 94, 0.5);
+  border-left-color: #22c55e;
+  color: #f3fff9;
+  box-shadow: inset 3px 0 0 #22c55e, 0 4px 20px rgba(34, 197, 94, 0.12);
+  transform: translateY(-1px);
+}
+
+.layout-menuitem.active-menuitem .layout-menuitem-icon {
+  color: #22c55e;
+}
+
+.layout-menuitem.active-menuitem > a .layout-menuitem-icon {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.layout-menuitem-icon {
+  width: 1.25rem;
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.8;
+  color: #22c55e;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.layout-submenu-toggler {
+  margin-left: auto;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.layout-root-submenulist {
+  padding-left: 0.5rem;
+  margin: 0.3rem 0 0.2rem;
+  list-style: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.layout-root-submenulist .layout-menuitem > a {
+  padding-left: 0.55rem;
+  font-size: 0.93rem;
+  border-radius: 0.65rem;
+}
+
+.app-dark .layout-sidebar {
+  background: #0b1220;
+  color: var(--p-surface-0);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+}
+
+.app-dark .layout-main-container {
+  background: #0f172a;
+  color: var(--p-surface-0);
+}
+
+@media (max-width: 1024px) {
+  .layout-sidebar {
+    width: 240px;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .layout-main-container {
+    margin-left: 0;
+    padding: 1.1rem;
+  }
+
+  body.layout-mobile-active .layout-sidebar,
+  .layout-mobile-active .layout-sidebar {
+    transform: translateX(0);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+}
